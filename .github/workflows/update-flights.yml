@@ -2,9 +2,20 @@ name: Daily Japan Flight Price Tracker
 
 on:
   schedule:
-    - cron: '30 0 * * *'
+    # 每 2 天 UTC 00:30 = 台灣時間早上 08:30 自動執行（避免超過每月 250 次免費額度）
+    - cron: '30 0 */2 * *'
   workflow_dispatch:
     inputs:
+      countries:
+        description: '查詢國家 (ALL=日韓泰全抓, JP=僅日本, KR=僅韓國, TH=僅泰國)'
+        required: false
+        default: 'ALL'
+        type: choice
+        options:
+          - 'ALL'
+          - 'JP'
+          - 'KR'
+          - 'TH'
       travel_duration:
         description: '行程天數類型 (1=週末快閃, 2=約1週, 3=2週)'
         required: false
@@ -41,9 +52,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch latest Japan flight prices
+      - name: Fetch latest flight prices
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TARGET_COUNTRIES: ${{ github.event.inputs.countries || 'ALL' }}
           TRAVEL_DURATION: ${{ github.event.inputs.travel_duration || '2' }}
           STOPS: ${{ github.event.inputs.stops || '1' }}
         run: python fetch_flights.py
