@@ -9,7 +9,6 @@ TAIPEI_TZ = timezone(timedelta(hours=8))
 OUTPUT_PATH = Path("docs/flights.json")
 
 DEPARTURE_AIRPORTS = "TPE,TSA"   # 桃園 + 松山
-JAPAN_AREA_ID = "/m/03_3d"       # Google Travel「日本」代碼
 END_DATE_LIMIT = "2027-02-28"    # 最晚出發日上限
 TARGET_MONTHS = [
     (2026, 12),
@@ -17,9 +16,17 @@ TARGET_MONTHS = [
     (2027, 2),
 ]
 
-# 可透過 GitHub Actions 手動觸發時調整，預設抓「約 1 週行程 (2) + 僅直飛 (1)」
+# Google Travel Explore 國家／地區代碼
+COUNTRIES = {
+    "JP": {"name": "日本", "area_id": "/m/03_3d"},
+    "KR": {"name": "韓國", "area_id": "/m/06qd3"},
+    "TH": {"name": "泰國", "area_id": "/m/07f1x"},
+}
+
+# 可透過 GitHub Actions 手動觸發時調整
 TRAVEL_DURATION = int(os.getenv("TRAVEL_DURATION", "2"))  # 1=週末, 2=約1週, 3=2週
 STOPS = int(os.getenv("STOPS", "1"))                      # 0=不限, 1=僅直飛, 2=1轉機以內
+TARGET_COUNTRIES_ENV = os.getenv("TARGET_COUNTRIES", "ALL").strip().upper()
 
 
 def get_account_quota(api_key: str) -> dict:
@@ -43,14 +50,15 @@ def get_account_quota(api_key: str) -> dict:
 
 
 def load_previous_prices() -> dict:
-    """讀取上一次各「城市+月份」的最低價，用來計算漲跌"""
+    """讀取上一次各「國家+城市+月份」的最低價，用來計算漲跌"""
     if not OUTPUT_PATH.exists():
         return {}
     try:
         old_data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
         prev_map = {}
         for item in old_data.get("flights", []):
-            key = f"{item.get('city')}_{item.get('query_month')}"
+            c_code = item.get("country_code", "JP")
+            key = f"{c_code}_{item.get('city')}_{item.get('query_month')}"
             prev_map[key] = item.get("price")
         return prev_map
     except Exception:
@@ -66,11 +74,13 @@ def calc_days(start_str: str, end_str: str):
         return None
 
 
-def fetch_month_deals(api_key: str, year: int, month: int) -> list:
+def fetch_country_month_deals(
+    api_key: str, country_code: str, country_info: dict, year: int, month: int
+) -> list:
     params = {
         "engine": "google_travel_explore",
         "departure_id": DEPARTURE_AIRPORTS,
-        "arrival_area_id": JAPAN_AREA_ID,
+        "arrival_area_id": country_info["area_id"],
         "month": month,
         "travel_duration": TRAVEL_DURATION,
         "stops": STOPS,
@@ -79,7 +89,7 @@ def fetch_month_deals(api_key: str, year: int, month: int) -> list:
         "gl": "tw",
         "api_key": api_key,
     }
-    print(f"正在查詢 {year}-{month:02d} 日本機票...")
+    print(f"正在查詢 [{country_info['name']}] {year}-{month:02d} 機票...")
     resp = requests.get("https://serpapi.com/search.json", params=params, timeout=30)
     resp.raise_for_status()
     data = resp.json()
@@ -102,6 +112,8 @@ def fetch_month_deals(api_key: str, year: int, month: int) -> list:
         airport_code = airport_info.get("code", "") if isinstance(airport_info, dict) else ""
 
         results.append({
+            "country_code": country_code,
+            "country": country_info["name"],
             "city": d.get("name", "未知城市"),
             "airport_code": airport_code,
             "query_month": f"{year}-{month:02d}",
@@ -128,6 +140,16 @@ def main():
     now = datetime.now(TAIPEI_TZ)
     prev_prices = load_previous_prices()
 
+    # 決定本次要查詢哪些國家
+    if TARGET_COUNTRIES_ENV == "ALL" or not TARGET_COUNTRIES_ENV:
+        selected_codes = list(COUNTRIES.keys())
+    else:
+        selected_codes = [
+            c.strip() for c in TARGET_COUNTRIES_ENV.split(",") if c.strip() in COUNTRIES
+        ]
+        if not selected_codes:
+            selected_codes = list(COUNTRIES.keys())
+
     # 只查詢尚未過期的目標月份
     active_months = [
         (y, m) for (y, m) in TARGET_MONTHS
@@ -137,24 +159,26 @@ def main():
     all_deals = []
     errors = []
 
-    for year, month in active_months:
-        try:
-            deals = fetch_month_deals(api_key, year, month)
-            all_deals.extend(deals)
-        except Exception as e:
-            msg = f"{year}-{month:02d} 查詢失敗: {e}"
-            print(f"[Error] {msg}")
-            errors.append(msg)
+    for c_code in selected_codes:
+        c_info = COUNTRIES[c_code]
+        for year, month in active_months:
+            try:
+                deals = fetch_country_month_deals(api_key, c_code, c_info, year, month)
+                all_deals.extend(deals)
+            except Exception as e:
+                msg = f"[{c_info['name']}] {year}-{month:02d} 查詢失敗: {e}"
+                print(f"[Error] {msg}")
+                errors.append(msg)
 
     # 計算價差並依價格由低到高排序
     for item in all_deals:
-        key = f"{item['city']}_{item['query_month']}"
+        key = f"{item['country_code']}_{item['city']}_{item['query_month']}"
         prev = prev_prices.get(key)
         item["price_diff"] = (item["price"] - prev) if isinstance(prev, int) else 0
 
     all_deals.sort(key=lambda x: (x["price"], x["start_date"]))
 
-    # 取得剩餘額度（在查詢完畢後讀取最準確）
+    # 取得剩餘額度
     quota = get_account_quota(api_key)
 
     payload = {
@@ -162,6 +186,7 @@ def main():
         "timezone": "UTC+8 (台灣時間)",
         "config": {
             "departure": DEPARTURE_AIRPORTS,
+            "countries": [COUNTRIES[c]["name"] for c in selected_codes],
             "travel_duration": TRAVEL_DURATION,
             "stops": STOPS,
             "end_date_limit": END_DATE_LIMIT,
