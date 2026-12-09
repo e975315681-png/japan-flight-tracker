@@ -1,0 +1,61 @@
+name: Daily Japan Flight Price Tracker
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      travel_duration:
+        description: '行程天數類型 (1=週末快閃, 2=約1週, 3=2週)'
+        required: false
+        default: '2'
+        type: choice
+        options:
+          - '1'
+          - '2'
+          - '3'
+      stops:
+        description: '轉機設定 (1=僅直飛, 0=不限)'
+        required: false
+        default: '1'
+        type: choice
+        options:
+          - '1'
+          - '0'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch latest Japan flight prices
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TRAVEL_DURATION: ${{ github.event.inputs.travel_duration || '2' }}
+          STOPS: ${{ github.event.inputs.stops || '1' }}
+        run: python fetch_flights.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/flights.json
+          if git diff --staged --quiet; then
+            echo "資料無變動，略過 commit"
+          else
+            git commit -m "chore: update flight prices ($(date +'%Y-%m-%d'))"
+            git push
+          fi
