@@ -1,20 +1,63 @@
 {
-  "updated_at": "2026-12-10 00:31",
+  "updated_at": "2026-12-10 00:40",
   "timezone": "UTC+8 (台灣時間)",
   "config": {
     "departure": "TPE,TSA",
+    "countries": [
+      "日本",
+      "韓國",
+      "泰國"
+    ],
     "travel_duration": 2,
     "stops": 1,
     "end_date_limit": "2027-02-28"
   },
   "quota": {
     "plan": "Free Plan",
-    "searches_left": 249,
+    "searches_left": 241,
     "searches_per_month": 250
   },
   "errors": [],
   "flights": [
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "濟州市",
+      "airport_code": "CJU",
+      "query_month": "2026-12",
+      "price": 4610,
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-17",
+      "trip_days": 7,
+      "airline": "真航空",
+      "airline_code": "LJ",
+      "duration_min": 140,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTeu8x6mKYOBBmsdSBIYReLtGa7LX0RlHNnss32azmFRYCp5_3ea3idn71wDGKx0-k9uDVKvnaGqc6jlk8P2BkVCX8VazI1tjUKmYn2Ow",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI2LTEyLTExagcIARIDVFBFagcIARIDVFNBGh4SCjIwMjYtMTItMTdyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAzbTlzdg",
+      "price_diff": 0
+    },
+    {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "濟州市",
+      "airport_code": "CJU",
+      "query_month": "2027-01",
+      "price": 4610,
+      "start_date": "2027-01-07",
+      "end_date": "2027-01-13",
+      "trip_days": 7,
+      "airline": "真航空",
+      "airline_code": "LJ",
+      "duration_min": 140,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTeu8x6mKYOBBmsdSBIYReLtGa7LX0RlHNnss32azmFRYCp5_3ea3idn71wDGKx0-k9uDVKvnaGqc6jlk8P2BkVCX8VazI1tjUKmYn2Ow",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAxLTA3agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDEtMTNyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAzbTlzdg",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "沖繩市",
       "airport_code": "OKA",
       "query_month": "2027-01",
@@ -31,6 +74,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "沖繩市",
       "airport_code": "OKA",
       "query_month": "2027-02",
@@ -47,6 +92,62 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "濟州市",
+      "airport_code": "CJU",
+      "query_month": "2027-02",
+      "price": 5212,
+      "start_date": "2027-02-13",
+      "end_date": "2027-02-20",
+      "trip_days": 8,
+      "airline": "台灣虎航",
+      "airline_code": "IT",
+      "duration_min": 110,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTeu8x6mKYOBBmsdSBIYReLtGa7LX0RlHNnss32azmFRYCp5_3ea3idn71wDGKx0-k9uDVKvnaGqc6jlk8P2BkVCX8VazI1tjUKmYn2Ow",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAyLTEzagcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDItMjByBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAzbTlzdg",
+      "price_diff": 0
+    },
+    {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "釜山",
+      "airport_code": "PUS",
+      "query_month": "2026-12",
+      "price": 5470,
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-22",
+      "trip_days": 9,
+      "airline": "真航空",
+      "airline_code": "LJ",
+      "duration_min": 150,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSjgcp4tQQQq3gC_OnuhQpmLh5PQwp75wtVv9Jvqp0oSs52bQ6hYV2FxS3Vg0Kfs5QChcm0XZO9EP5SJgzn5B1uPnWublTWxikagC6Yjg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI2LTEyLTE0agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjYtMTItMjJyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBodjds",
+      "price_diff": 0
+    },
+    {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "釜山",
+      "airport_code": "PUS",
+      "query_month": "2027-01",
+      "price": 5512,
+      "start_date": "2027-01-07",
+      "end_date": "2027-01-14",
+      "trip_days": 8,
+      "airline": "台灣虎航",
+      "airline_code": "IT",
+      "duration_min": 135,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSjgcp4tQQQq3gC_OnuhQpmLh5PQwp75wtVv9Jvqp0oSs52bQ6hYV2FxS3Vg0Kfs5QChcm0XZO9EP5SJgzn5B1uPnWublTWxikagC6Yjg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAxLTA3agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDEtMTRyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBodjds",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "沖繩市",
       "airport_code": "OKA",
       "query_month": "2026-12",
@@ -63,6 +164,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "釜山",
+      "airport_code": "PUS",
+      "query_month": "2027-02",
+      "price": 5612,
+      "start_date": "2027-02-14",
+      "end_date": "2027-02-21",
+      "trip_days": 8,
+      "airline": "台灣虎航",
+      "airline_code": "IT",
+      "duration_min": 130,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSjgcp4tQQQq3gC_OnuhQpmLh5PQwp75wtVv9Jvqp0oSs52bQ6hYV2FxS3Vg0Kfs5QChcm0XZO9EP5SJgzn5B1uPnWublTWxikagC6Yjg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAyLTE0agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDItMjFyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBodjds",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "石垣市",
       "airport_code": "ISG",
       "query_month": "2026-12",
@@ -79,6 +200,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "石垣市",
       "airport_code": "ISG",
       "query_month": "2027-01",
@@ -95,6 +218,62 @@
       "price_diff": 0
     },
     {
+      "country_code": "TH",
+      "country": "泰國",
+      "city": "曼谷",
+      "airport_code": "DMK",
+      "query_month": "2027-02",
+      "price": 5679,
+      "start_date": "2027-02-20",
+      "end_date": "2027-02-27",
+      "trip_days": 8,
+      "airline": "泰國獅航",
+      "airline_code": "SL",
+      "duration_min": 240,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTPIoqStMvXXTYbUQSylJYyWjY5HYM1GX-AALOOPHhXdXZDY56SSslLQDDkdhOxRX31c8qW7XFzS5zSEG6PGhEhGzxEbzyUYrqVxP_mBg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAyLTIwagcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDItMjdyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBmbjJn",
+      "price_diff": 0
+    },
+    {
+      "country_code": "TH",
+      "country": "泰國",
+      "city": "美索",
+      "airport_code": "DMK",
+      "query_month": "2027-02",
+      "price": 5679,
+      "start_date": "2027-02-20",
+      "end_date": "2027-02-27",
+      "trip_days": 8,
+      "airline": "泰國獅航",
+      "airline_code": "SL",
+      "duration_min": 240,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcReRy0LBIDLtO32qlCsh4eoSUxGIVkDY_8ejKVSBYA9E0R19mVzwFkNa29UGrflFqdu21sc_58YRlaweo490ROuXBjOpAkXfvI2T8JemQ",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAyLTIwagcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDItMjdyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzA1cjZqcw",
+      "price_diff": 0
+    },
+    {
+      "country_code": "TH",
+      "country": "泰國",
+      "city": "曼谷",
+      "airport_code": "DMK",
+      "query_month": "2027-01",
+      "price": 6129,
+      "start_date": "2027-01-08",
+      "end_date": "2027-01-16",
+      "trip_days": 9,
+      "airline": "泰國獅航",
+      "airline_code": "SL",
+      "duration_min": 235,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTPIoqStMvXXTYbUQSylJYyWjY5HYM1GX-AALOOPHhXdXZDY56SSslLQDDkdhOxRX31c8qW7XFzS5zSEG6PGhEhGzxEbzyUYrqVxP_mBg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAxLTA4agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDEtMTZyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBmbjJn",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "石垣市",
       "airport_code": "ISG",
       "query_month": "2027-02",
@@ -111,6 +290,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "首爾",
+      "airport_code": "ICN",
+      "query_month": "2027-02",
+      "price": 6234,
+      "start_date": "2027-02-15",
+      "end_date": "2027-02-24",
+      "trip_days": 10,
+      "airline": "台灣虎航",
+      "airline_code": "IT",
+      "duration_min": 150,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGy4LggtmRKCw-VDM7sZj2JVAI9kZiAlSkcki4ZP7jzUeqZlOBfwDo0IH5E2Xksu0CgoBvjpPlWiH4g5dXne5aQ5Iy4S01_z3bJg47cQ",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAyLTE1agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDItMjRyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBoc3Fm",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "佐賀市",
       "airport_code": "HSG",
       "query_month": "2026-12",
@@ -127,6 +326,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "宮崎市",
       "airport_code": "KMI",
       "query_month": "2026-12",
@@ -143,6 +344,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "大邱",
+      "airport_code": "TAE",
+      "query_month": "2027-01",
+      "price": 6526,
+      "start_date": "2027-01-07",
+      "end_date": "2027-01-16",
+      "trip_days": 10,
+      "airline": "泰赫航空",
+      "airline_code": "TW",
+      "duration_min": 145,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSC6YcftVu6dtiHabTH9z5t0nZvt25EO5axU2DZEKzhyErNeRaGIIkdEwfU87iQm-BdeWHgWGPGmLt4fuY9rRu_gPUHe-FwMweqFjDsYg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAxLTA3agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDEtMTZyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAxdnNrbg",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "宮崎市",
       "airport_code": "KMI",
       "query_month": "2027-01",
@@ -159,6 +380,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "大邱",
+      "airport_code": "TAE",
+      "query_month": "2027-02",
+      "price": 6626,
+      "start_date": "2027-02-14",
+      "end_date": "2027-02-23",
+      "trip_days": 10,
+      "airline": "泰赫航空",
+      "airline_code": "TW",
+      "duration_min": 145,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSC6YcftVu6dtiHabTH9z5t0nZvt25EO5axU2DZEKzhyErNeRaGIIkdEwfU87iQm-BdeWHgWGPGmLt4fuY9rRu_gPUHe-FwMweqFjDsYg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAyLTE0agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDItMjNyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAxdnNrbg",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "大分市",
       "airport_code": "OIT",
       "query_month": "2027-01",
@@ -175,6 +416,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "大邱",
+      "airport_code": "TAE",
+      "query_month": "2026-12",
+      "price": 6826,
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-22",
+      "trip_days": 9,
+      "airline": "泰赫航空",
+      "airline_code": "TW",
+      "duration_min": 145,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSC6YcftVu6dtiHabTH9z5t0nZvt25EO5axU2DZEKzhyErNeRaGIIkdEwfU87iQm-BdeWHgWGPGmLt4fuY9rRu_gPUHe-FwMweqFjDsYg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI2LTEyLTE0agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjYtMTItMjJyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAxdnNrbg",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "佐賀市",
       "airport_code": "HSG",
       "query_month": "2027-01",
@@ -191,6 +452,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "佐賀市",
       "airport_code": "HSG",
       "query_month": "2027-02",
@@ -207,6 +470,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "岡山市",
       "airport_code": "OKJ",
       "query_month": "2027-02",
@@ -223,6 +488,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "大阪市",
       "airport_code": "KIX",
       "query_month": "2027-02",
@@ -239,6 +506,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "大分市",
       "airport_code": "OIT",
       "query_month": "2026-12",
@@ -255,6 +524,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "首爾",
+      "airport_code": "ICN",
+      "query_month": "2026-12",
+      "price": 7935,
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20",
+      "trip_days": 7,
+      "airline": "真航空",
+      "airline_code": "LJ",
+      "duration_min": 140,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGy4LggtmRKCw-VDM7sZj2JVAI9kZiAlSkcki4ZP7jzUeqZlOBfwDo0IH5E2Xksu0CgoBvjpPlWiH4g5dXne5aQ5Iy4S01_z3bJg47cQ",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI2LTEyLTE0agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjYtMTItMjByBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBoc3Fm",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "宮崎市",
       "airport_code": "KMI",
       "query_month": "2027-02",
@@ -271,6 +560,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "岡山市",
       "airport_code": "OKJ",
       "query_month": "2026-12",
@@ -287,6 +578,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "東京都",
       "airport_code": "NRT",
       "query_month": "2026-12",
@@ -303,6 +596,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "大阪市",
       "airport_code": "KIX",
       "query_month": "2026-12",
@@ -319,6 +614,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "北九州市",
       "airport_code": "KKJ",
       "query_month": "2026-12",
@@ -335,6 +632,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "北九州市",
       "airport_code": "KKJ",
       "query_month": "2027-01",
@@ -351,6 +650,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "東京都",
       "airport_code": "NRT",
       "query_month": "2027-02",
@@ -367,6 +668,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "福岡市",
       "airport_code": "FUK",
       "query_month": "2027-01",
@@ -383,6 +686,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "大阪市",
       "airport_code": "KIX",
       "query_month": "2027-01",
@@ -399,6 +704,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "岡山市",
       "airport_code": "OKJ",
       "query_month": "2027-01",
@@ -415,6 +722,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "福岡市",
       "airport_code": "FUK",
       "query_month": "2027-02",
@@ -431,6 +740,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "KR",
+      "country": "韓國",
+      "city": "首爾",
+      "airport_code": "ICN",
+      "query_month": "2027-01",
+      "price": 9134,
+      "start_date": "2027-01-07",
+      "end_date": "2027-01-16",
+      "trip_days": 10,
+      "airline": "台灣虎航",
+      "airline_code": "IT",
+      "duration_min": 150,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGy4LggtmRKCw-VDM7sZj2JVAI9kZiAlSkcki4ZP7jzUeqZlOBfwDo0IH5E2Xksu0CgoBvjpPlWiH4g5dXne5aQ5Iy4S01_z3bJg47cQ",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAxLTA3agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDEtMTZyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBoc3Fm",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "東京都",
       "airport_code": "NRT",
       "query_month": "2027-01",
@@ -447,6 +776,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "大分市",
       "airport_code": "OIT",
       "query_month": "2027-02",
@@ -463,6 +794,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "TH",
+      "country": "泰國",
+      "city": "曼谷",
+      "airport_code": "DMK",
+      "query_month": "2026-12",
+      "price": 9429,
+      "start_date": "2026-12-31",
+      "end_date": "2027-01-07",
+      "trip_days": 8,
+      "airline": "泰國獅航",
+      "airline_code": "SL",
+      "duration_min": 235,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTPIoqStMvXXTYbUQSylJYyWjY5HYM1GX-AALOOPHhXdXZDY56SSslLQDDkdhOxRX31c8qW7XFzS5zSEG6PGhEhGzxEbzyUYrqVxP_mBg",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI2LTEyLTMxagcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDEtMDdyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBmbjJn",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "高知市",
       "airport_code": "KCZ",
       "query_month": "2027-02",
@@ -479,6 +830,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "名古屋市",
       "airport_code": "NGO",
       "query_month": "2026-12",
@@ -495,6 +848,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "福岡市",
       "airport_code": "FUK",
       "query_month": "2026-12",
@@ -511,6 +866,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "TH",
+      "country": "泰國",
+      "city": "清邁",
+      "airport_code": "CNX",
+      "query_month": "2026-12",
+      "price": 9743,
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-19",
+      "trip_days": 7,
+      "airline": "泰國亞洲航空",
+      "airline_code": "FD",
+      "duration_min": 245,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTWkJDtb_3dOVc83TPKcKR6rRyKwp9M0n4vxVyFLuQ4ptiBf2FOEvVCTgmNI6dA6yLD85h9dhQ--u0VJsMWDGNwsAE013NEUxXHaHt00w",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI2LTEyLTEzagcIARIDVFBFagcIARIDVFNBGh4SCjIwMjYtMTItMTlyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAxaHI1OA",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "名古屋市",
       "airport_code": "NGO",
       "query_month": "2027-02",
@@ -527,6 +902,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "名古屋市",
       "airport_code": "NGO",
       "query_month": "2027-01",
@@ -543,6 +920,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "札幌市",
       "airport_code": "CTS",
       "query_month": "2026-12",
@@ -559,6 +938,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "北九州市",
       "airport_code": "KKJ",
       "query_month": "2027-02",
@@ -575,6 +956,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "高知市",
       "airport_code": "KCZ",
       "query_month": "2027-01",
@@ -591,6 +974,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "札幌市",
       "airport_code": "CTS",
       "query_month": "2027-01",
@@ -607,6 +992,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "TH",
+      "country": "泰國",
+      "city": "清邁",
+      "airport_code": "CNX",
+      "query_month": "2027-01",
+      "price": 11579,
+      "start_date": "2027-01-02",
+      "end_date": "2027-01-08",
+      "trip_days": 7,
+      "airline": "泰國亞洲航空",
+      "airline_code": "FD",
+      "duration_min": 245,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTWkJDtb_3dOVc83TPKcKR6rRyKwp9M0n4vxVyFLuQ4ptiBf2FOEvVCTgmNI6dA6yLD85h9dhQ--u0VJsMWDGNwsAE013NEUxXHaHt00w",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAxLTAyagcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDEtMDhyBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAxaHI1OA",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "熊本市",
       "airport_code": "KMJ",
       "query_month": "2027-01",
@@ -623,6 +1028,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "熊本市",
       "airport_code": "KMJ",
       "query_month": "2027-02",
@@ -639,6 +1046,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "熊本市",
       "airport_code": "KMJ",
       "query_month": "2026-12",
@@ -655,6 +1064,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "高知市",
       "airport_code": "KCZ",
       "query_month": "2026-12",
@@ -671,6 +1082,26 @@
       "price_diff": 0
     },
     {
+      "country_code": "TH",
+      "country": "泰國",
+      "city": "清邁",
+      "airport_code": "CNX",
+      "query_month": "2027-02",
+      "price": 12279,
+      "start_date": "2027-02-14",
+      "end_date": "2027-02-20",
+      "trip_days": 7,
+      "airline": "泰國亞洲航空",
+      "airline_code": "FD",
+      "duration_min": 245,
+      "stops": 0,
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTWkJDtb_3dOVc83TPKcKR6rRyKwp9M0n4vxVyFLuQ4ptiBf2FOEvVCTgmNI6dA6yLD85h9dhQ--u0VJsMWDGNwsAE013NEUxXHaHt00w",
+      "link": "https://www.google.com/travel/explore?hl=zh-tw&gl=tw&curr=TWD&tfs=CBwQAxoeEgoyMDI3LTAyLTE0agcIARIDVFBFagcIARIDVFNBGh4SCjIwMjctMDItMjByBwgBEgNUUEVyBwgBEgNUU0FAAUgBcAGCAQsI____________AZgBAbIBDyoNCAMSCS9tLzAxaHI1OA",
+      "price_diff": 0
+    },
+    {
+      "country_code": "JP",
+      "country": "日本",
       "city": "廣島市",
       "airport_code": "HIJ",
       "query_month": "2027-02",
@@ -687,6 +1118,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "高松市",
       "airport_code": "TAK",
       "query_month": "2027-01",
@@ -703,6 +1136,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "新潟市",
       "airport_code": "KIJ",
       "query_month": "2026-12",
@@ -719,6 +1154,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "鹿兒島市",
       "airport_code": "KOJ",
       "query_month": "2026-12",
@@ -735,6 +1172,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "鹿兒島市",
       "airport_code": "KOJ",
       "query_month": "2027-01",
@@ -751,6 +1190,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "鹿兒島市",
       "airport_code": "KOJ",
       "query_month": "2027-02",
@@ -767,6 +1208,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "新潟市",
       "airport_code": "KIJ",
       "query_month": "2027-01",
@@ -783,6 +1226,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "高松市",
       "airport_code": "TAK",
       "query_month": "2027-02",
@@ -799,6 +1244,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "福島市",
       "airport_code": "FKS",
       "query_month": "2027-02",
@@ -815,6 +1262,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "高松市",
       "airport_code": "TAK",
       "query_month": "2026-12",
@@ -831,6 +1280,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "秋田市",
       "airport_code": "AXT",
       "query_month": "2026-12",
@@ -847,6 +1298,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "新潟市",
       "airport_code": "KIJ",
       "query_month": "2027-02",
@@ -863,6 +1316,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "札幌市",
       "airport_code": "CTS",
       "query_month": "2027-02",
@@ -879,6 +1334,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "富山市",
       "airport_code": "TOY",
       "query_month": "2026-12",
@@ -895,6 +1352,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "廣島市",
       "airport_code": "HIJ",
       "query_month": "2027-01",
@@ -911,6 +1370,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "函館市",
       "airport_code": "HKD",
       "query_month": "2026-12",
@@ -927,6 +1388,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "函館市",
       "airport_code": "HKD",
       "query_month": "2027-02",
@@ -943,6 +1406,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "秋田市",
       "airport_code": "AXT",
       "query_month": "2027-01",
@@ -959,6 +1424,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "福島市",
       "airport_code": "FKS",
       "query_month": "2027-01",
@@ -975,6 +1442,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "函館市",
       "airport_code": "HKD",
       "query_month": "2027-01",
@@ -991,6 +1460,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "福島市",
       "airport_code": "FKS",
       "query_month": "2026-12",
@@ -1007,6 +1478,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "富山市",
       "airport_code": "TOY",
       "query_month": "2027-01",
@@ -1023,6 +1496,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "廣島市",
       "airport_code": "HIJ",
       "query_month": "2026-12",
@@ -1039,6 +1514,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "仙台市",
       "airport_code": "SDJ",
       "query_month": "2026-12",
@@ -1055,6 +1532,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "神戶市",
       "airport_code": "UKB",
       "query_month": "2027-01",
@@ -1071,6 +1550,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "神戶市",
       "airport_code": "UKB",
       "query_month": "2027-02",
@@ -1087,6 +1568,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "神戶市",
       "airport_code": "UKB",
       "query_month": "2026-12",
@@ -1103,6 +1586,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "松山市",
       "airport_code": "MYJ",
       "query_month": "2026-12",
@@ -1119,6 +1604,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "松山市",
       "airport_code": "MYJ",
       "query_month": "2027-01",
@@ -1135,6 +1622,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "松山市",
       "airport_code": "MYJ",
       "query_month": "2027-02",
@@ -1151,6 +1640,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "仙台市",
       "airport_code": "SDJ",
       "query_month": "2027-02",
@@ -1167,6 +1658,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "青森市",
       "airport_code": "AOJ",
       "query_month": "2026-12",
@@ -1183,6 +1676,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "仙台市",
       "airport_code": "SDJ",
       "query_month": "2027-01",
@@ -1199,6 +1694,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "青森市",
       "airport_code": "AOJ",
       "query_month": "2027-02",
@@ -1215,6 +1712,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "青森市",
       "airport_code": "AOJ",
       "query_month": "2027-01",
@@ -1231,6 +1730,8 @@
       "price_diff": 0
     },
     {
+      "country_code": "JP",
+      "country": "日本",
       "city": "富山市",
       "airport_code": "TOY",
       "query_month": "2027-02",
