@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台北 → 日本 每日最低機票雷達</title>
+  <title>台北 → 日韓泰 最低機票雷達</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -25,7 +25,7 @@
       line-height: 1.5;
       padding: 20px 16px 48px;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -60,9 +60,10 @@
     .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
     .btn-primary:hover { opacity: 0.9; background: var(--accent); }
 
+    /* KPI 摘要列（日、韓、泰 + 總最低 + 額度） */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -70,22 +71,29 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
     }
-    .kpi-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    .kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .kpi-value { font-size: 1.42rem; font-weight: 700; color: var(--accent); }
+    .kpi-value.highlight { color: var(--green); }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
 
+    /* 篩選工具列 */
     .controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      flex-direction: column;
+      gap: 12px;
       margin-bottom: 20px;
       background: var(--card);
       padding: 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
     .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill {
@@ -117,6 +125,7 @@
       margin-left: auto;
     }
 
+    /* 機票卡片區 */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -149,6 +158,17 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
+    }
+    .country-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
     }
     .month-badge {
       position: absolute;
@@ -209,7 +229,7 @@
   <div class="container">
     <header>
       <div>
-        <h1>✈️ 台北 → 日本 最低機票雷達</h1>
+        <h1>✈️ 台北 → 日韓泰 最低機票雷達</h1>
         <p class="subtitle" id="status-line">載入最新資料中...</p>
       </div>
       <div class="header-actions">
@@ -220,41 +240,56 @@
 
     <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">全日本最低來回價</div>
-        <div class="kpi-value" id="kpi-cheapest">--</div>
+        <div class="kpi-label">全區最低來回價</div>
+        <div class="kpi-value highlight" id="kpi-cheapest">--</div>
         <div class="kpi-sub" id="kpi-cheapest-sub">--</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">日本本島最低價（排除沖繩）</div>
-        <div class="kpi-value" id="kpi-mainland">--</div>
-        <div class="kpi-sub" id="kpi-mainland-sub">--</div>
+        <div class="kpi-label">🇯🇵 日本最低價</div>
+        <div class="kpi-value" id="kpi-jp">--</div>
+        <div class="kpi-sub" id="kpi-jp-sub">--</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">本次監控航點筆數</div>
-        <div class="kpi-value" id="kpi-count">--</div>
-        <div class="kpi-sub" id="kpi-config">--</div>
+        <div class="kpi-label">🇰🇷 韓國最低價</div>
+        <div class="kpi-value" id="kpi-kr">--</div>
+        <div class="kpi-sub" id="kpi-kr-sub">--</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">SerpApi 本月剩餘免費額度</div>
+        <div class="kpi-label">🇹🇭 泰國最低價</div>
+        <div class="kpi-value" id="kpi-th">--</div>
+        <div class="kpi-sub" id="kpi-th-sub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">SerpApi 本月剩餘額度</div>
         <div class="kpi-value" id="kpi-quota">--</div>
-        <div class="kpi-sub">每次更新僅耗用 1–3 次</div>
+        <div class="kpi-sub" id="kpi-count">共 -- 筆航點</div>
       </div>
     </section>
 
     <section class="controls">
-      <div class="pill-group" id="month-pills">
-        <button class="pill active" data-month="ALL">全部月份</button>
+      <div class="control-row">
+        <div class="pill-group" id="country-pills">
+          <button class="pill active" data-country="ALL">全部國家</button>
+          <button class="pill" data-country="JP">🇯🇵 日本</button>
+          <button class="pill" data-country="KR">🇰🇷 韓國</button>
+          <button class="pill" data-country="TH">🇹🇭 泰國</button>
+        </div>
+        <div class="pill-group" id="month-pills">
+          <button class="pill active" data-month="ALL">全部月份</button>
+        </div>
       </div>
-      <input type="text" id="search-input" placeholder="搜尋城市（如：大阪、福岡）" />
-      <select id="sort-select">
-        <option value="price">排序：價格由低到高</option>
-        <option value="date">排序：出發日期由近到遠</option>
-        <option value="duration">排序：飛行時間最短</option>
-      </select>
-      <label class="toggle-label">
-        <input type="checkbox" id="exclude-okinawa" />
-        排除沖繩／那霸
-      </label>
+      <div class="control-row">
+        <input type="text" id="search-input" placeholder="搜尋城市或航空（如：首爾、曼谷、大阪）" />
+        <select id="sort-select">
+          <option value="price">排序：價格由低到高</option>
+          <option value="date">排序：出發日期由近到遠</option>
+          <option value="duration">排序：飛行時間最短</option>
+        </select>
+        <label class="toggle-label">
+          <input type="checkbox" id="exclude-okinawa" />
+          排除沖繩／那霸
+        </label>
+      </div>
     </section>
 
     <main class="cards-grid" id="cards-container">
@@ -268,7 +303,14 @@
 
   <script>
     let allFlights = [];
+    let selectedCountry = "ALL";
     let selectedMonth = "ALL";
+
+    const COUNTRY_FLAG = {
+      JP: "🇯🇵 日本",
+      KR: "🇰🇷 韓國",
+      TH: "🇹🇭 泰國"
+    };
 
     function setupActionLink() {
       const host = window.location.hostname;
@@ -294,30 +336,47 @@
       return /沖繩|那霸|Okinawa|Naha/i.test(city || "");
     }
 
+    function fillCountryKPI(flights, code, valId, subId) {
+      const match = flights.find(f => (f.country_code || "JP") === code);
+      if (match) {
+        document.getElementById(valId).textContent = `NT$${match.price.toLocaleString()}`;
+        document.getElementById(subId).textContent = `${match.city}・${match.start_date} 出發`;
+      } else {
+        document.getElementById(valId).textContent = "--";
+        document.getElementById(subId).textContent = "尚無符合條件航班";
+      }
+    }
+
     function renderKPIs(data) {
       const flights = data.flights || [];
       if (flights.length > 0) {
         const best = flights[0];
         document.getElementById("kpi-cheapest").textContent = `NT$${best.price.toLocaleString()}`;
-        document.getElementById("kpi-cheapest-sub").textContent = `${best.city}・${best.start_date} 出發`;
-
-        const mainland = flights.find(f => !isOkinawa(f.city));
-        if (mainland) {
-          document.getElementById("kpi-mainland").textContent = `NT$${mainland.price.toLocaleString()}`;
-          document.getElementById("kpi-mainland-sub").textContent = `${mainland.city}・${mainland.start_date} 出發`;
-        }
+        document.getElementById("kpi-cheapest-sub").textContent =
+          `${best.country || "日本"} ${best.city}・${best.start_date}`;
       }
 
-      document.getElementById("kpi-count").textContent = `${flights.length} 筆`;
-      const durMap = { 1: "週末快閃", 2: "約 1 週", 3: "2 週" };
-      const stopText = data.config?.stops === 1 ? "僅直飛" : "含轉機";
-      document.getElementById("kpi-config").textContent =
-        `${data.config?.departure || "TPE,TSA"}｜${durMap[data.config?.travel_duration] || "彈性"}｜${stopText}`;
+      fillCountryKPI(flights, "JP", "kpi-jp", "kpi-jp-sub");
+      fillCountryKPI(flights, "KR", "kpi-kr", "kpi-kr-sub");
+      fillCountryKPI(flights, "TH", "kpi-th", "kpi-th-sub");
 
       const left = data.quota?.searches_left;
       const total = data.quota?.searches_per_month;
       document.getElementById("kpi-quota").textContent =
         left !== undefined ? `${left} / ${total}` : "未顯示";
+      document.getElementById("kpi-count").textContent = `共 ${flights.length} 筆航點`;
+    }
+
+    function setupCountryPills() {
+      const container = document.getElementById("country-pills");
+      container.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCountry = btn.dataset.country;
+          container.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderCards();
+        });
+      });
     }
 
     function renderMonthPills(flights) {
@@ -347,9 +406,11 @@
       const sortBy = document.getElementById("sort-select").value;
 
       let list = allFlights.filter(f => {
+        const cCode = f.country_code || "JP";
+        if (selectedCountry !== "ALL" && cCode !== selectedCountry) return false;
         if (selectedMonth !== "ALL" && f.query_month !== selectedMonth) return false;
         if (excludeOka && isOkinawa(f.city)) return false;
-        if (keyword && !`${f.city} ${f.airport_code} ${f.airline}`.toLowerCase().includes(keyword)) return false;
+        if (keyword && !`${f.country || ""} ${f.city} ${f.airport_code} ${f.airline}`.toLowerCase().includes(keyword)) return false;
         return true;
       });
 
@@ -364,6 +425,9 @@
 
       container.innerHTML = list.map((f, idx) => {
         const bgStyle = f.thumbnail ? `background-image: url('${f.thumbnail}')` : "";
+        const cCode = f.country_code || "JP";
+        const countryTag = COUNTRY_FLAG[cCode] || f.country || "日本";
+
         let diffHtml = "";
         if (f.price_diff < 0) {
           diffHtml = `<span class="diff down">↓ 降價 NT$${Math.abs(f.price_diff).toLocaleString()}</span>`;
@@ -377,6 +441,7 @@
           <article class="flight-card">
             <div class="card-banner" style="${bgStyle}">
               <span class="rank-badge">#${idx + 1}</span>
+              <span class="country-badge">${countryTag}</span>
               <span class="month-badge">${f.query_month}</span>
             </div>
             <div class="card-body">
@@ -420,7 +485,7 @@
         document.getElementById("cards-container").innerHTML = `
           <div class="empty-state">
             <p style="margin-bottom: 10px; color: #f8fafc; font-weight: 600;">目前還沒有產生 flights.json</p>
-            <p>請點擊右上角「⚡ 立即手動抓最新票價」，到 GitHub Actions 按下 <strong>Run workflow</strong> 執行第一次抓取，等待約 1 分鐘後重新整理即可看到結果。</p>
+            <p>請點擊右上角「⚡ 立即手動抓最新票價」，到 GitHub Actions 按下 <strong>Run workflow</strong> 執行抓取，等待約 1 分鐘後重新整理即可看到結果。</p>
           </div>
         `;
       }
@@ -431,6 +496,7 @@
     document.getElementById("exclude-okinawa").addEventListener("change", renderCards);
 
     setupActionLink();
+    setupCountryPills();
     loadData();
   </script>
 </body>
