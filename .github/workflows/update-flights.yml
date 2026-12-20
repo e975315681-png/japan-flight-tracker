@@ -2,7 +2,7 @@ name: Daily Japan Flight Price Tracker
 
 on:
   schedule:
-    # 每 2 天 UTC 00:30 = 台灣時間早上 08:30 自動執行（避免超過每月 250 次免費額度）
+    # 每 2 天 UTC 00:30 = 台灣時間早上 08:30 自動執行
     - cron: '30 0 */2 * *'
   workflow_dispatch:
     inputs:
@@ -16,15 +16,17 @@ on:
           - 'JP'
           - 'KR'
           - 'TH'
-      travel_duration:
-        description: '行程天數類型 (1=週末快閃, 2=約1週, 3=2週)'
+      durations:
+        description: '行程長度 (1,2=週末短程+1週, 1=僅週末約3-4天, 2=僅約1週, 3=僅2週, 1,2,3=全部)'
         required: false
-        default: '2'
+        default: '1,2'
         type: choice
         options:
+          - '1,2'
           - '1'
           - '2'
           - '3'
+          - '1,2,3'
       stops:
         description: '轉機設定 (1=僅直飛, 0=不限)'
         required: false
@@ -56,7 +58,8 @@ jobs:
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           TARGET_COUNTRIES: ${{ github.event.inputs.countries || 'ALL' }}
-          TRAVEL_DURATION: ${{ github.event.inputs.travel_duration || '2' }}
+          TARGET_DURATIONS: ${{ github.event.inputs.durations || '1,2' }}
+          MIN_TRIP_DAYS: '3'
           STOPS: ${{ github.event.inputs.stops || '1' }}
         run: python fetch_flights.py
 
