@@ -60,7 +60,6 @@
     .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
     .btn-primary:hover { opacity: 0.9; background: var(--accent); }
 
-    /* KPI 摘要列（日、韓、泰 + 總最低 + 額度） */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
@@ -78,7 +77,6 @@
     .kpi-value.highlight { color: var(--green); }
     .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
 
-    /* 篩選工具列 */
     .controls {
       display: flex;
       flex-direction: column;
@@ -125,7 +123,6 @@
       margin-left: auto;
     }
 
-    /* 機票卡片區 */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -165,6 +162,17 @@
       left: 10px;
       background: rgba(15, 23, 42, 0.85);
       color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .days-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--green);
       padding: 2px 8px;
       border-radius: 6px;
       font-size: 0.75rem;
@@ -240,7 +248,7 @@
 
     <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">全區最低來回價</div>
+        <div class="kpi-label">全區最低來回價（3 天以上）</div>
         <div class="kpi-value highlight" id="kpi-cheapest">--</div>
         <div class="kpi-sub" id="kpi-cheapest-sub">--</div>
       </div>
@@ -279,10 +287,19 @@
         </div>
       </div>
       <div class="control-row">
+        <div class="pill-group" id="days-pills">
+          <button class="pill active" data-days="ALL">全部天數（3 天+）</button>
+          <button class="pill" data-days="3-5">3–5 天</button>
+          <button class="pill" data-days="6-8">6–8 天</button>
+          <button class="pill" data-days="9+">9 天以上</button>
+        </div>
+      </div>
+      <div class="control-row">
         <input type="text" id="search-input" placeholder="搜尋城市或航空（如：首爾、曼谷、大阪）" />
         <select id="sort-select">
           <option value="price">排序：價格由低到高</option>
           <option value="date">排序：出發日期由近到遠</option>
+          <option value="days">排序：行程天數由短到長</option>
           <option value="duration">排序：飛行時間最短</option>
         </select>
         <label class="toggle-label">
@@ -297,7 +314,7 @@
     </main>
 
     <footer>
-      價格為 Google 航班來回含稅參考價（廉航通常不含託運行李）；實際金額以跳轉後航空公司或訂票網顯示為準。
+      價格為 Google 航班來回含稅參考價（廉航通常不含託運行李）；行程天數含出發與回程日（3 天＝3 天 2 夜），實際金額以跳轉後訂票網顯示為準。
     </footer>
   </div>
 
@@ -305,6 +322,7 @@
     let allFlights = [];
     let selectedCountry = "ALL";
     let selectedMonth = "ALL";
+    let selectedDays = "ALL";
 
     const COUNTRY_FLAG = {
       JP: "🇯🇵 日本",
@@ -339,8 +357,9 @@
     function fillCountryKPI(flights, code, valId, subId) {
       const match = flights.find(f => (f.country_code || "JP") === code);
       if (match) {
+        const daysTxt = match.trip_days ? `・${match.trip_days} 天` : "";
         document.getElementById(valId).textContent = `NT$${match.price.toLocaleString()}`;
-        document.getElementById(subId).textContent = `${match.city}・${match.start_date} 出發`;
+        document.getElementById(subId).textContent = `${match.city}${daysTxt}・${match.start_date}`;
       } else {
         document.getElementById(valId).textContent = "--";
         document.getElementById(subId).textContent = "尚無符合條件航班";
@@ -348,12 +367,13 @@
     }
 
     function renderKPIs(data) {
-      const flights = data.flights || [];
+      const flights = (data.flights || []).filter(f => (f.trip_days || 0) >= 3);
       if (flights.length > 0) {
         const best = flights[0];
+        const daysTxt = best.trip_days ? `・${best.trip_days} 天` : "";
         document.getElementById("kpi-cheapest").textContent = `NT$${best.price.toLocaleString()}`;
         document.getElementById("kpi-cheapest-sub").textContent =
-          `${best.country || "日本"} ${best.city}・${best.start_date}`;
+          `${best.country || "日本"} ${best.city}${daysTxt}・${best.start_date}`;
       }
 
       fillCountryKPI(flights, "JP", "kpi-jp", "kpi-jp-sub");
@@ -372,6 +392,18 @@
       container.querySelectorAll(".pill").forEach(btn => {
         btn.addEventListener("click", () => {
           selectedCountry = btn.dataset.country;
+          container.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderCards();
+        });
+      });
+    }
+
+    function setupDaysPills() {
+      const container = document.getElementById("days-pills");
+      container.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedDays = btn.dataset.days;
           container.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           renderCards();
@@ -406,16 +438,23 @@
       const sortBy = document.getElementById("sort-select").value;
 
       let list = allFlights.filter(f => {
+        const days = f.trip_days || 0;
+        if (days < 3) return false;
+        if (selectedDays === "3-5" && (days < 3 || days > 5)) return false;
+        if (selectedDays === "6-8" && (days < 6 || days > 8)) return false;
+        if (selectedDays === "9+" && days < 9) return false;
+
         const cCode = f.country_code || "JP";
         if (selectedCountry !== "ALL" && cCode !== selectedCountry) return false;
         if (selectedMonth !== "ALL" && f.query_month !== selectedMonth) return false;
         if (excludeOka && isOkinawa(f.city)) return false;
-        if (keyword && !`${f.country || ""} ${f.city} ${f.airport_code} ${f.airline}`.toLowerCase().includes(keyword)) return false;
+        if (keyword && !`${f.country || ""} ${f.city} ${f.airport_code} ${f.airline} ${f.duration_label || ""}`.toLowerCase().includes(keyword)) return false;
         return true;
       });
 
       if (sortBy === "price") list.sort((a, b) => a.price - b.price);
       if (sortBy === "date") list.sort((a, b) => a.start_date.localeCompare(b.start_date));
+      if (sortBy === "days") list.sort((a, b) => (a.trip_days || 999) - (b.trip_days || 999) || a.price - b.price);
       if (sortBy === "duration") list.sort((a, b) => (a.duration_min || 9999) - (b.duration_min || 9999));
 
       if (list.length === 0) {
@@ -427,6 +466,9 @@
         const bgStyle = f.thumbnail ? `background-image: url('${f.thumbnail}')` : "";
         const cCode = f.country_code || "JP";
         const countryTag = COUNTRY_FLAG[cCode] || f.country || "日本";
+        const daysTag = f.trip_days
+          ? `${f.trip_days} 天${f.duration_label ? "・" + f.duration_label : ""}`
+          : "";
 
         let diffHtml = "";
         if (f.price_diff < 0) {
@@ -442,6 +484,7 @@
             <div class="card-banner" style="${bgStyle}">
               <span class="rank-badge">#${idx + 1}</span>
               <span class="country-badge">${countryTag}</span>
+              ${daysTag ? `<span class="days-badge">${daysTag}</span>` : ""}
               <span class="month-badge">${f.query_month}</span>
             </div>
             <div class="card-body">
@@ -476,7 +519,8 @@
         if (!resp.ok) throw new Error("尚未產生 flights.json");
         const data = await resp.json();
         allFlights = data.flights || [];
-        statusEl.textContent = `最後更新：${data.updated_at}（${data.timezone || "台灣時間"}）｜出發地：桃園 TPE / 松山 TSA`;
+        const minDays = data.config?.min_trip_days || 3;
+        statusEl.textContent = `最後更新：${data.updated_at}（${data.timezone || "台灣時間"}）｜桃園 TPE / 松山 TSA｜條件：${minDays} 天以上（含 ${minDays} 天）`;
         renderKPIs(data);
         renderMonthPills(allFlights);
         renderCards();
@@ -497,6 +541,7 @@
 
     setupActionLink();
     setupCountryPills();
+    setupDaysPills();
     loadData();
   </script>
 </body>
